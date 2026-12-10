@@ -105,7 +105,6 @@ int main() {
     }
 
     auto dfs = [&](auto&& self, int i, int j) -> bool {
-        if (i == n) return true;
         if (j == m) return self(self, i + 1, 0);
         if (mainboard[i][j] != '.') return self(self, i, j + 1);
 
