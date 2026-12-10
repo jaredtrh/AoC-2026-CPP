@@ -6,7 +6,7 @@
         {
             "label": "Build Current File",
             "type": "shell",
-            "command": "g++ -g ${file} -o ${fileDirname}/${fileBasenameNoExtension}.exe",
+            "command": "g++ -g -Wl,--stack,268435456 ${file} -o ${fileDirname}/${fileBasenameNoExtension}.exe",
             "group": {
                 "kind": "build",
                 "isDefault": true
