@@ -50,26 +50,26 @@ int main() {
             }
         }
 
-        auto cmp = [](const pair<int, vector<int>>& lhs, const pair<int, vector<int>>& rhs) {
-            return lhs.first > rhs.first;
+        using node = pair<pair<int, int>, vector<int>>;
+        auto cmp = [](const node& lhs, const node& rhs) {
+            return lhs.first.first > rhs.first.first;
         };
-        priority_queue<pair<int, vector<int>>, vector<pair<int, vector<int>>>, decltype(cmp)> pq(cmp);
-        map<vector<int>, int> hdist, dist;
+        priority_queue<node, vector<node>, decltype(cmp)> pq(cmp);
+        map<vector<int>, int> hdist;
         int h = 0;
         for (int x : start) {
             int i = x / m;
             int j = x % m;
             h = max(h, gdist[i][j]);
         }
-        pq.emplace(h, start);
+        pq.emplace(make_pair(h, 0), start);
         hdist[start] = h;
-        dist[start] = 0;
         int moves = 0;
         vector<int> nv(start.size());
         while (!pq.empty()) {
-            auto [h, v] = pq.top(); pq.pop();
+            auto [p, v] = pq.top(); pq.pop();
+            const auto& [h, d] = p;
             if (h < hdist[v]) continue;
-            int d = dist[v];
             if (v == goal) {
                 moves = d;
                 break;
@@ -92,8 +92,7 @@ int main() {
                 nh += nd;
                 if (!hdist.count(nv) || nh < hdist[nv]) {
                     hdist[nv] = nh;
-                    dist[nv] = nd;
-                    pq.emplace(nh, nv);
+                    pq.emplace(make_pair(nh, nd), nv);
                 }
             }
         }
